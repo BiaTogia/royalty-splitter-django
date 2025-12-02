@@ -1,0 +1,961 @@
+@import "tailwindcss";
+
+/* 🌙 DARK MODE (Default) */
+:root {
+  /* Base Colors */
+  --color-background: #0a0a0a;
+  --color-surface: #1a1a1a;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #d1d5db;
+  --color-text-muted: #9ca3af;
+  --color-border: rgba(255, 255, 255, 0.1);
+
+  /* Accent Colors */
+  --color-neon-purple: #a855f7;
+  --color-neon-cyan: #06b6d4;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-hover: rgba(255, 255, 255, 0.1);
+
+  /* Enhanced Gradients */
+  --image-hero-glow: radial-gradient(circle at center, rgba(168, 85, 247, 0.3) 0%, rgba(6, 182, 212, 0.15) 50%, transparent 70%);
+  --image-gradient-main: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+  --gradient-purple-cyan: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
+  --gradient-purple-pink: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  --gradient-cyan-blue: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  --gradient-card-bg: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(6, 182, 212, 0.05) 100%);
+
+  /* Shadows */
+  --shadow-glow-purple: 0 0 20px rgba(168, 85, 247, 0.4);
+  --shadow-glow-cyan: 0 0 25px rgba(6, 182, 212, 0.6);
+  --shadow-card: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ☀️ LIGHT MODE */
+:root.light {
+  /* Base Colors */
+  --color-background: #ffffff;
+  --color-surface: #f8fafc;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748b;
+  --color-border: rgba(0, 0, 0, 0.12);
+
+  /* Accent Colors - Optimized for light mode */
+  --color-neon-purple: #7c3aed;
+  --color-neon-cyan: #0891b2;
+  --color-glass: rgba(248, 250, 252, 0.95);
+  --color-glass-hover: rgba(241, 245, 249, 1);
+
+  /* Enhanced Gradients for Light Mode */
+  --image-hero-glow: radial-gradient(circle at center, rgba(124, 58, 237, 0.15) 0%, rgba(8, 145, 178, 0.1) 50%, transparent 70%);
+  --image-gradient-main: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 50%, #fce7f3 100%);
+  --gradient-purple-cyan: linear-gradient(135deg, #7c3aed 0%, #0891b2 100%);
+  --gradient-purple-pink: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+  --gradient-cyan-blue: linear-gradient(135deg, #0891b2 0%, #3b82f6 100%);
+  --gradient-card-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.06) 0%, rgba(8, 145, 178, 0.04) 100%);
+
+  /* Shadows */
+  --shadow-glow-purple: 0 8px 32px rgba(124, 58, 237, 0.25);
+  --shadow-glow-cyan: 0 8px 32px rgba(8, 145, 178, 0.25);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* 3. Global Styles */
+:root {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+/* 4. Glassmorphism Utility Class */
+.glass-panel {
+  background-color: var(--color-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s ease;
+}
+
+.glass-panel:hover {
+  background-color: var(--color-glass-hover);
+}
+
+/* Light mode specific glass effect */
+:root.light .glass-panel {
+  background-color: rgba(248, 250, 252, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+:root.light .glass-panel:hover {
+  background-color: rgba(241, 245, 249, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* Light mode navbar */
+:root.light nav {
+  background: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Light mode text colors */
+:root.light .text-gray-300 {
+  color: #475569 !important;
+}
+
+:root.light .text-gray-400 {
+  color: #64748b !important;
+}
+
+:root.light .text-gray-500 {
+  color: #64748b !important;
+}
+
+:root.light .text-gray-600 {
+  color: #475569 !important;
+}
+
+:root.light .text-white {
+  color: #0f172a !important;
+}
+
+/* Light mode hover states */
+:root.light .hover\:text-white:hover {
+  color: #0f172a !important;
+}
+
+:root.light .hover\:bg-white\/10:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Light mode borders */
+:root.light .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Light mode backgrounds for mobile menu */
+:root.light [class*="bg-black"] {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+}
+
+:root.light .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+:root.light .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+/* ... existing code ... */
+
+/* 🆕 ANIMATIONS */
+@keyframes grid-move {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(40px); }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(168, 85, 247, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(6, 182, 212, 0.5); }
+}
+
+/* Light mode pulse glow animation */
+@keyframes pulse-glow-light {
+  0%, 100% { box-shadow: 0 0 15px rgba(124, 58, 237, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(8, 145, 178, 0.4); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+/* 🆕 UTILITY CLASSES */
+.animate-fade-up {
+  animation: fade-in-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 3s infinite linear;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 1000px 100%;
+}
+
+/* Light mode shimmer */
+:root.light .animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(124, 58, 237, 0.15) 50%,
+    transparent 100%
+  );
+}
+
+.animate-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  animation: grid-move 3s linear infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-background); }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-neon-purple); }
+
+:root.light ::-webkit-scrollbar-track { background: #f1f5f9; }
+:root.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+:root.light ::-webkit-scrollbar-thumb:hover { background: var(--color-neon-purple); }
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 4s linear infinite;
+}
+
+/* 🎨 ENHANCED GRADIENT UTILITIES */
+.gradient-purple-cyan {
+  background: var(--gradient-purple-cyan);
+}
+
+.gradient-purple-pink {
+  background: var(--gradient-purple-pink);
+}
+
+.gradient-cyan-blue {
+  background: var(--gradient-cyan-blue);
+}
+
+.gradient-card-bg {
+  background: var(--gradient-card-bg);
+}
+
+.gradient-text {
+  background: var(--gradient-purple-cyan) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+@keyframes gradient-background-flow {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: -400% center;
+  }
+}
+
+/* Animated gradient text */
+.gradient-text-animated {
+  background: linear-gradient(
+    90deg,
+    #a855f7, /* Purple */
+    #ec4899, /* Pink */
+    #f59e0b, /* Amber */
+    #06b6d4, /* Cyan */
+    #a855f7  /* Purple for looping */
+  ) !important;
+  background-size: 400% 400% !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  color: transparent !important;
+  animation: gradient-background-flow 10s linear infinite;
+}
+
+
+
+/* Colorful gradient backgrounds */
+.gradient-bg-1 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.gradient-bg-2 {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.gradient-bg-3 {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.gradient-bg-4 {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.gradient-bg-5 {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.gradient-bg-6 {
+  background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+}
+
+/* Gradient overlay for cards */
+.gradient-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.gradient-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--gradient-card-bg);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.gradient-overlay:hover::before {
+  opacity: 1;
+}
+
+/* Enhanced card styles with gradient borders */
+.gradient-border {
+  position: relative;
+  background: var(--color-surface);
+  border-radius: 1rem;
+  padding: 1px;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  padding: 2px;
+  background: var(--gradient-purple-cyan);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Glowing gradient card effect */
+.gradient-glow-card {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  background: var(--color-surface);
+  transition: all 0.3s ease;
+}
+
+.gradient-glow-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 1.5rem;
+  background: var(--gradient-purple-cyan);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  filter: blur(10px);
+}
+
+.gradient-glow-card:hover::before {
+  opacity: 0.7;
+}
+
+:root.light .gradient-glow-card:hover::before {
+  opacity: 0.5;
+}
+
+/* 🌞 ADDITIONAL LIGHT MODE ADJUSTMENTS */
+
+/* Light mode card backgrounds */
+:root.light .bg-neon-purple\/30,
+:root.light .bg-neon-purple\/20 {
+  background-color: rgba(124, 58, 237, 0.12) !important;
+}
+
+:root.light .bg-neon-cyan\/10 {
+  background-color: rgba(8, 145, 178, 0.08) !important;
+}
+
+:root.light .bg-neon-cyan\/20 {
+  background-color: rgba(8, 145, 178, 0.12) !important;
+}
+
+/* Light mode backdrop blur */
+:root.light .backdrop-blur-sm,
+:root.light [class*="backdrop-blur"] {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Light mode shadow adjustments for glowing buttons */
+:root.light [class*="shadow-\[0_0"] {
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3) !important;
+}
+
+/* Light mode gradient buttons remain vibrant */
+:root.light .bg-gradient-to-r {
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.25);
+}
+
+:root.light .bg-gradient-to-r:hover {
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+}
+
+/* Light mode border colors for active states */
+:root.light .border-neon-purple\/50,
+:root.light .border-neon-purple\/30 {
+  border-color: rgba(124, 58, 237, 0.25) !important;
+}
+
+:root.light .border-neon-cyan\/50,
+:root.light .border-neon-cyan\/30 {
+  border-color: rgba(8, 145, 178, 0.25) !important;
+}
+
+/* Light mode animations - grid pattern */
+:root.light .animate-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
+
+/* Light mode overlay/backdrop */
+:root.light [class*="bg-black/60"],
+:root.light [class*="bg-black/95"] {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Ensure icons remain visible in light mode */
+:root.light svg {
+  color: inherit;
+}
+
+/* Light mode focus states */
+:root.light *:focus-visible {
+  outline: 2px solid rgba(124, 58, 237, 0.5);
+  outline-offset: 2px;
+}
+
+/* Light mode pulse animation */
+:root.light .animate-pulse {
+  animation: pulse-glow-light 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Disable pulse glow on SVG icons (like logo) in light mode */
+:root.light svg.animate-pulse {
+  animation: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+/* Light mode gradient orbs */
+:root.light .blur-3xl {
+  opacity: 0.15 !important;
+}
+
+/* 🔧 COMPREHENSIVE LIGHT MODE FIXES */
+
+/* Hide decorative borders in light mode */
+:root.light .border-t-2 {
+  border-top: 2px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+:root.light .border-t {
+  border-top-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+:root.light .border-b {
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Adjust borders for hover states */
+:root.light .hover\:border-neon-cyan:hover {
+  border-color: rgba(8, 145, 178, 0.4) !important;
+}
+
+:root.light .hover\:border-neon-purple:hover {
+  border-color: rgba(124, 58, 237, 0.4) !important;
+}
+
+:root.light .hover\:border-white:hover {
+  border-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Light mode input fields */
+:root.light input,
+:root.light textarea,
+:root.light select {
+  background-color: rgba(248, 250, 252, 0.9) !important;
+  color: #0f172a !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+:root.light input::placeholder,
+:root.light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+:root.light input:focus,
+:root.light textarea:focus,
+:root.light select:focus {
+  border-color: rgba(124, 58, 237, 0.4) !important;
+}
+
+/* Light mode bg-black variants */
+:root.light .bg-black\/40 {
+  background-color: rgba(248, 250, 252, 0.95) !important;
+}
+
+:root.light .bg-black\/30 {
+  background-color: rgba(241, 245, 249, 0.9) !important;
+}
+
+:root.light .bg-black\/20 {
+  background-color: rgba(241, 245, 249, 0.8) !important;
+}
+
+/* Light mode red-themed danger zones */
+:root.light .border-red-900\/30,
+:root.light .border-red-500\/50 {
+  border-color: rgba(239, 68, 68, 0.25) !important;
+}
+
+:root.light .text-red-400,
+:root.light .text-red-500 {
+  color: #dc2626 !important;
+}
+
+:root.light .hover\:bg-red-500\/10:hover {
+  background-color: rgba(239, 68, 68, 0.08) !important;
+}
+
+/* Light mode green themed success */
+:root.light .text-green-400 {
+  color: #16a34a !important;
+}
+
+:root.light .bg-green-500\/10 {
+  background-color: rgba(34, 197, 94, 0.08) !important;
+}
+
+/* Light mode yellow themed warnings */
+:root.light .text-yellow-400 {
+  color: #ca8a04 !important;
+}
+
+/* Light mode form labels */
+:root.light label {
+  color: #64748b !important;
+}
+
+/* Light mode placeholder text */
+:root.light .placeholder-gray-600::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Light mode dividers */
+:root.light .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Light mode shadow adjustments */
+:root.light .shadow-lg,
+:root.light .shadow-xl,
+:root.light .shadow-2xl {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Light mode neon colors remain vibrant */
+:root.light .text-neon-cyan {
+  color: #0891b2 !important;
+}
+
+:root.light .text-neon-purple {
+  color: #7c3aed !important;
+}
+
+/* Light mode hover states for neon colors */
+:root.light .hover\:text-neon-cyan:hover {
+  color: #0891b2 !important;
+}
+
+:root.light .hover\:text-neon-purple:hover {
+  color: #7c3aed !important;
+}
+
+/* Light mode card hover borders */
+:root.light .hover\:border-neon-cyan\/30:hover {
+  border-color: rgba(8, 145, 178, 0.3) !important;
+}
+
+:root.light .hover\:border-neon-purple\/50:hover {
+  border-color: rgba(124, 58, 237, 0.35) !important;
+}
+
+/* Light mode gradient button hover effects */
+:root.light button[class*="from-neon-purple"]:hover,
+:root.light button[class*="from-cyan-"]:hover {
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35) !important;
+}
+
+/* Light mode opacity adjustments */
+:root.light .opacity-10 {
+  opacity: 0.12 !important;
+}
+
+:root.light .opacity-20 {
+  opacity: 0.18 !important;
+}
+
+:root.light .opacity-30 {
+  opacity: 0.25 !important;
+}
+
+/* Light mode toggle switches */
+:root.light .bg-gray-600 {
+  background-color: #cbd5e1 !important;
+}
+
+:root.light .bg-gray-700 {
+  background-color: #94a3b8 !important;
+}
+
+:root.light .bg-gray-800 {
+  background-color: #64748b !important;
+}
+
+/* Light mode range slider */
+:root.light input[type="range"] {
+  background-color: #e2e8f0 !important;
+}
+
+/* Light mode platform badges */
+:root.light .bg-\[\#1DB954\],
+:root.light .bg-\[\#FA243C\] {
+  /* Keep original colors for branding */
+  opacity: 1;
+}
+
+/* Light mode semi-transparent backgrounds */
+:root.light .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+:root.light .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+:root.light .bg-white\/20 {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Light mode border radius adjustments */
+:root.light .rounded-full {
+  background-color: inherit;
+}
+
+/* Ensure gradient text remains visible and works correctly */
+:root.light .bg-clip-text {
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+/* Global fix for all gradient text classes */
+.gradient-text,
+.gradient-text-animated,
+[class*="bg-gradient-to-"][class*="bg-clip-text"] {
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  color: transparent !important;
+  border: none !important;
+  text-shadow: none !important;
+}
+
+/* Light mode FAQ accordion borders */
+:root.light .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Light mode modal/overlay backgrounds */
+:root.light [class*="fixed"][class*="inset"] {
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+/* Light mode disabled states */
+:root.light .disabled\:opacity-50:disabled,
+:root.light button:disabled {
+  opacity: 0.5;
+  background-color: #e2e8f0 !important;
+  color: #94a3b8 !important;
+}
+
+/* Light mode progress bars and decorative elements */
+:root.light .bg-gray-700,
+:root.light .bg-gray-800 {
+  background-color: #e2e8f0 !important;
+}
+
+/* Ensure all text remains readable */
+:root.light h1,
+:root.light h2,
+:root.light h3,
+:root.light h4,
+:root.light h5,
+:root.light h6 {
+  color: #0f172a;
+}
+
+/* Light mode link colors */
+:root.light a {
+  color: #0891b2;
+}
+
+:root.light a:hover {
+  color: #0e7490;
+}
+
+/* Remove all text borders and outlines in light mode */
+:root.light *:not(.gradient-text):not(.gradient-text-animated) {
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  text-stroke: 0 !important;
+}
+
+/* Ensure gradient text works properly in light mode */
+:root.light .gradient-text,
+:root.light .gradient-text-animated {
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  text-stroke: 0 !important;
+  border: none !important;
+}
+
+/* Ensure clean text rendering */
+:root.light body,
+:root.light p,
+:root.light span,
+:root.light div {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove any border effects on text elements */
+:root.light h1:not(.gradient-text):not(.gradient-text-animated),
+:root.light h2:not(.gradient-text):not(.gradient-text-animated),
+:root.light h3:not(.gradient-text):not(.gradient-text-animated),
+:root.light h4:not(.gradient-text):not(.gradient-text-animated),
+:root.light h5:not(.gradient-text):not(.gradient-text-animated),
+:root.light h6:not(.gradient-text):not(.gradient-text-animated),
+:root.light p,
+:root.light span:not(.gradient-text):not(.gradient-text-animated),
+:root.light a,
+:root.light label,
+:root.light button {
+  border: none !important;
+  outline: none;
+  text-shadow: none !important;
+}
+
+/* Fix button and input borders specifically */
+:root.light button {
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+:root.light button.bg-gradient-to-r {
+  border: none !important;
+}
+
+/* Override any accidentally applied borders */
+:root.light .text-white,
+:root.light .text-gray-300,
+:root.light .text-gray-400,
+:root.light .text-gray-500 {
+  border: none !important;
+  text-shadow: none !important;
+}
+
+/* 🎨 FIX SVG ICONS AND LOGO BORDERS IN LIGHT MODE */
+
+/* Remove all borders, outlines, and box effects from SVG elements */
+:root.light svg {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* Remove borders from icon wrapper elements */
+:root.light svg:not(.gradient-text):not(.gradient-text-animated) * {
+  border: none !important;
+  outline: none !important;
+}
+
+/* Fix lucide icons specifically (used in logo and throughout app) */
+:root.light [class*="lucide"],
+:root.light .lucide,
+:root.light svg[class*="lucide"] {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+}
+
+/* Remove text decoration and borders from links containing icons */
+:root.light a svg,
+:root.light button svg,
+:root.light div svg {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Fix any rectangular backgrounds or borders on icon containers */
+:root.light [class*="text-neon"] svg,
+:root.light .text-neon-purple svg,
+:root.light .text-neon-cyan svg {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* Remove any stroke effects that might appear as borders */
+:root.light svg * {
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+/* 🎯 FIX CARD TEXT EFFECTS IN LIGHT MODE */
+
+/* Remove all background strips, glows, shadows from card text elements */
+/* :root.light .glass-panel h1,
+:root.light .glass-panel h2,
+:root.light .glass-panel h3,
+:root.light .glass-panel h4,
+:root.light .glass-panel h5,
+:root.light .glass-panel h6,
+:root.light .glass-panel p,
+:root.light .glass-panel span {
+  background: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+} */
+
+/* Ensure card titles with bg-clip-text are clean in light mode */
+:root.light .glass-panel [class*="bg-clip-text"] {
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: unset !important;
+  background-clip: unset !important;
+  color: #0f172a !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+/* Fix card value text specifically (h3 elements with gradient) */
+:root.light .glass-panel h3[class*="bg-gradient"]:not(.gradient-text):not(.gradient-text-animated) {
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: unset !important;
+  background-clip: unset !important;
+  color: #0f172a !important;
+}
+
+/* Remove any glow/blur effects from card decorative elements in light mode */
+:root.light .glass-panel [class*="blur-"],
+:root.light .glass-panel .blur-2xl,
+:root.light .glass-panel .blur-3xl {
+  opacity: 0 !important;
+  display: none !important;
+}
+
+/* Remove shimmer effects from cards in light mode */
+:root.light .glass-panel .animate-shimmer {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+/* Ensure card descriptions remain clean */
+:root.light .glass-panel .text-gray-300,
+:root.light .glass-panel .text-gray-400 {
+  color: #64748b !important;
+  background: none !important;
+  text-shadow: none !important;
+}
+
+/* 📝 FIX SPECIFIC TEXT COLORS IN LIGHT MODE */
+
+/* Support page heading texts and FAQ questions should be dark */
+:root.light .glass-panel h2.text-white,
+:root.light .glass-panel h3.text-white {
+  color: #0f172a !important;
+}
+
+/* FAQ question text (spans with font-bold) should be dark */
+:root.light .glass-panel button span.font-bold {
+  color: #0f172a !important;
+}
+
+/* Hero section description text - make darker (gray-300 to gray-600) */
+:root.light .text-gray-300 {
+  color: #4b5563 !important;
+}
+
+/* About page "Who We Are" text should be dark */
+:root.light .text-white {
+  color: #0f172a !important;
+}
+
+/* 🪄 SMOOTH EDGE MASK FOR BLOB ANIMATION */
+.smooth-edge-mask {
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 60%, transparent 100%);
+}
